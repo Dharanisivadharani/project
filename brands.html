@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Modern Electronics | Brands</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f2f7fb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #004d66;
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 22px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 500;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #004d66;
+    }
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .brand-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s;
+    }
+    .brand-card:hover {
+      transform: translateY(-5px);
+    }
+    .brand-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .brand-card h3 {
+      margin: 10px 0 5px;
+      color: #004d66;
+    }
+    .brand-card p {
+      font-weight: 600;
+    }
+    button {
+      background: #007a99;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #005f73;
+    }
+  </style>
+</head>
+<body>
+
+    <header class="header">
+    <div class="container inner">
+      <div class="brand">
+        <img src="https://via.placeholder.com/48/ffffff?text=ME" alt="logo" style="border-radius:6px;">
+        <h1>Modern Electronics</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a id="nav-cart" href="cart.html">Cart (0)</a>
+        <a id="nav-user" href="login.html">Login</a>
+      </nav>
+    </div>
+    <style>
+      /* header */
+.header {
+  background: linear-gradient(90deg,#0077b6,#00b4d8);
+  color: white;
+  padding: 18px 0;
+}
+.header .inner { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.brand { display:flex; gap:12px; align-items:center; }
+.brand h1 { margin:0; font-size:22px; letter-spacing:1px; }
+.nav { display:flex; gap:12px; align-items:center; }
+.nav a { color:white; text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600; }
+.nav a:hover { background: rgba(255,255,255,0.12); }
+
+    </style>
+  </header>
+
+  <main class="container">
+    <h2 id="brandTitle">Available Brands</h2>
+    <div class="brand-grid" id="brandList">
+      <!-- Dynamic brands will load here -->
+    </div>
+  </main>
+
+  <script>
+    const category = localStorage.getItem('selectedCategory');
+    const brandList = document.getElementById('brandList');
+    const brandTitle = document.getElementById('brandTitle');
+
+    // ✅ Product data — 10 items × 3–4 brands each
+    const products = {
+      ac: {
+        title: "Air Conditioners",
+        brands: [
+          { name: "LG DualCool 1.5T AC", price: "₹36,000", img: "https://www.lg.com/in/images/air-conditioners/md07526597/gallery/Dualcool-Hot--Cold-AC-DZ-01.jpg" },
+          { name: "Samsung WindFree AC", price: "₹39,000", img: "https://images.samsung.com/is/image/samsung/in-air-conditioner-ar18cy3zawk-in-532308582?$684_547_PNG$" },
+          { name: "Voltas 183V AC", price: "₹33,500", img: "https://voltas.com/media/catalog/product/cache/1/image/800x800/a/c/aci183vszs.jpg" }
+        ]
+      },
+      fridge: {
+        title: "Refrigerators",
+        brands: [
+          { name: "Samsung 253L Double Door", price: "₹27,500", img: "https://images.samsung.com/is/image/samsung/in-refrigerator-rt28a3453s8-hl-531083179?$684_547_PNG$" },
+          { name: "LG 260L Frost Free", price: "₹29,000", img: "https://www.lg.com/in/images/refrigerators/md07527739/gallery/GL-S292RPZY-Refrigerator-DZ-01.jpg" },
+          { name: "Whirlpool 245L NeoFresh", price: "₹25,000", img: "https://whirlpoolindia.vtexassets.com/arquivos/ids/163558/IF-INV-Cool-Mint.jpg" }
+        ]
+      },
+      tv: {
+        title: "Smart Televisions",
+        brands: [
+          { name: "Sony Bravia 43”", price: "₹55,000", img: "https://www.sony.co.in/image/1dbb5cc6dce6c424b5674f52ecdf3f6b?fmt=pjpeg&wid=330" },
+          { name: "Samsung Crystal UHD", price: "₹49,500", img: "https://images.samsung.com/is/image/samsung/p6pim/in/qa55q60cakxxl/gallery/in-qled-q60c-qa55q60cakxxl-536965731?$684_547_PNG$" },
+          { name: "Mi 4K LED 43”", price: "₹39,999", img: "https://m.media-amazon.com/images/I/71t6V-lxujL._SL1500_.jpg" }
+        ]
+      },
+      wm: {
+        title: "Washing Machines",
+        brands: [
+          { name: "LG 7kg Front Load", price: "₹33,000", img: "https://www.lg.com/in/images/washing-machines/md07522238/gallery/FHM1207ZDL-Washing-Machine-DZ-01.jpg" },
+          { name: "Samsung EcoBubble 8kg", price: "₹36,500", img: "https://images.samsung.com/is/image/samsung/in-front-load-washing-machine-ww80t504dax-tl-ww80t504dax-tl-534154547?$684_547_PNG$" },
+          { name: "Whirlpool BloomWash", price: "₹30,000", img: "https://whirlpoolindia.vtexassets.com/arquivos/ids/163660/Bloomwash-Pro.jpg" }
+        ]
+      },
+      micro: {
+        title: "Microwave Ovens",
+        brands: [
+          { name: "LG Charcoal Oven", price: "₹12,000", img: "https://www.lg.com/in/images/microwave-ovens/md07520697/gallery/MC2846SL-DZ-01.jpg" },
+          { name: "Samsung Convection", price: "₹13,000", img: "https://images.samsung.com/is/image/samsung/in-microwave-oven-28l-convection-mc28h5025vk-tl-frontblack-thumb?$684_547_PNG$" },
+          { name: "IFB 25L Grill", price: "₹11,500", img: "https://www.ifbappliances.com/media/catalog/product/cache/1/image/800x800/17f82f742ffe127f42dca9de82fb58b1/2/5sc4.jpg" }
+        ]
+      },
+      fan: {
+        title: "Ceiling Fans",
+        brands: [
+          { name: "Crompton Aura 1200mm", price: "₹2,400", img: "https://m.media-amazon.com/images/I/61GQw4tkqML._SL1500_.jpg" },
+          { name: "Havells Stealth Air", price: "₹3,200", img: "https://m.media-amazon.com/images/I/61UFAeEo6mL._SL1500_.jpg" },
+          { name: "Usha Bloom Daffodil", price: "₹2,800", img: "https://m.media-amazon.com/images/I/61bXkkFqYmL._SL1500_.jpg" }
+        ]
+      },
+      heater: {
+        title: "Room Heaters",
+        brands: [
+          { name: "Bajaj Majesty RH 9F", price: "₹4,200", img: "https://m.media-amazon.com/images/I/81o9SH5PMFL._SL1500_.jpg" },
+          { name: "Orpat OEH 1220", price: "₹1,999", img: "https://m.media-amazon.com/images/I/61PM1K9iNUL._SL1500_.jpg" },
+          { name: "Usha Quartz Heater", price: "₹2,400", img: "https://m.media-amazon.com/images/I/61lMnsYBwcL._SL1500_.jpg" }
+        ]
+      },
+      vacuum: {
+        title: "Vacuum Cleaners",
+        brands: [
+          { name: "Dyson V8 Cordless", price: "₹29,999", img: "https://m.media-amazon.com/images/I/61gqVFVJkEL._SL1500_.jpg" },
+          { name: "Philips PowerPro", price: "₹12,000", img: "https://m.media-amazon.com/images/I/81yxE0Mi4lL._SL1500_.jpg" },
+          { name: "Eureka Forbes QuickClean", price: "₹6,500", img: "https://m.media-amazon.com/images/I/61lQKfEiwML._SL1500_.jpg" }
+        ]
+      },
+      mixer: {
+        title: "Mixers & Grinders",
+        brands: [
+          { name: "Preethi Zodiac MG 218", price: "₹8,000", img: "https://m.media-amazon.com/images/I/61DE8YwITML._SL1500_.jpg" },
+          { name: "Butterfly Jet Elite", price: "₹5,200", img: "https://m.media-amazon.com/images/I/61yZoETh4CL._SL1500_.jpg" },
+          { name: "Sujata Dynamix DX", price: "₹6,999", img: "https://m.media-amazon.com/images/I/61pVzshVtsL._SL1500_.jpg" }
+        ]
+      },
+      iron: {
+        title: "Electric Irons",
+        brands: [
+          { name: "Philips GC1905", price: "₹1,700", img: "https://m.media-amazon.com/images/I/61mL+pgYf-L._SL1500_.jpg" },
+          { name: "Bajaj Majesty MX 3", price: "₹1,499", img: "https://m.media-amazon.com/images/I/61TJKd4ue6L._SL1500_.jpg" },
+          { name: "Morphy Richards Super Glide", price: "₹2,300", img: "https://m.media-amazon.com/images/I/71xXMsuNlRL._SL1500_.jpg" }
+        ]
+      }
+    };
+
+    if (products[category]) {
+      brandTitle.textContent = `Available Brands for ${products[category].title}`;
+      products[category].brands.forEach(item => {
+        const card = document.createElement('div');
+        card.classList.add('brand-card');
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <h3>${item.name}</h3>
+          <p>${item.price}</p>
+          <button onclick="buyProduct('${item.name}', '${item.price}')">Buy Now</button>
+        `;
+        brandList.appendChild(card);
+      });
+    } else {
+      brandList.innerHTML = "<p>No category selected.</p>";
+    }
+
+    function buyProduct(name, price) {
+      localStorage.setItem('selectedProduct', JSON.stringify({ name, price }));
+      window.location.href = 'checkout.html';
+
+    }
+  </script>
+
+</body>
+</html>

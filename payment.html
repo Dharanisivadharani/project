@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment - Modern Electronics</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f5f5;
+      padding: 40px;
+    }
+    .container {
+      max-width: 500px;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+    button {
+      margin-top: 25px;
+      background-color: #70B2B2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #5a9797;
+    }
+  </style>
+  <header class="header">
+    <div class="container inner">
+      <div class="brand">
+        <img src="https://via.placeholder.com/48/ffffff?text=ME" alt="logo" style="border-radius:6px;">
+        <h1>Modern Electronics</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a id="nav-cart" href="cart.html">Cart (0)</a>
+        <a id="nav-user" href="login.html">Login</a>
+      </nav>
+    </div>
+    <style>
+      /* header */
+.header {
+  background: linear-gradient(90deg,#0077b6,#00b4d8);
+  color: white;
+  padding: 18px 0;
+}
+.header .inner { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.brand { display:flex; gap:12px; align-items:center; }
+.brand h1 { margin:0; font-size:22px; letter-spacing:1px; }
+.nav { display:flex; gap:12px; align-items:center; }
+.nav a { color:white; text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600; }
+.nav a:hover { background: rgba(255,255,255,0.12); }
+
+    </style>
+  </header>
+</head>
+<body>
+  <div class="container">
+    <h2>Choose Payment Method</h2>
+    <form id="paymentForm">
+      <label><input type="radio" name="method" value="Cash on Delivery" required> Cash on Delivery</label>
+      <label><input type="radio" name="method" value="UPI Payment"> UPI Payment</label>
+      <label><input type="radio" name="method" value="Debit/Credit Card"> Debit / Credit Card</label>
+
+      <button type="submit">Confirm Payment</button>
+    </form>
+  </div>
+
+  <script>
+    // Save payment method & go to invoice
+    document.getElementById('paymentForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const method = document.querySelector('input[name="method"]:checked').value;
+      const order = JSON.parse(localStorage.getItem('lastOrder') || '{}');
+      order.paymentMethod = method;
+      localStorage.setItem('lastOrder', JSON.stringify(order));
+      window.location.href = 'invoice.html';
+    });
+  </script>
+</body>
+</html>

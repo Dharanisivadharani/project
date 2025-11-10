@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Electronics - Invoice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 40px;
+      background-color: #f4f7fb;
+      color: #333;
+    }
+    .invoice-box {
+      background: white;
+      padding: 20px 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      max-width: 800px;
+      margin: auto;
+    }
+    header {
+      border-bottom: 2px solid #70b2b2;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      color: #228b8b;
+    }
+    .company-info, .customer-info {
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border-bottom: 1px solid #ddd;
+      padding: 10px;
+    }
+    th {
+      background: #9ecfd4;
+      color: white;
+      text-align: left;
+    }
+    .totals {
+      text-align: right;
+      font-weight: 600;
+    }
+    .btns {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .btns button {
+      background: #70b2b2;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 0 10px;
+    }
+    .btns button:hover {
+      background: #5fa0a0;
+    }
+  </style>
+</head>
+  <header class="header">
+    <div class="container inner">
+      <div class="brand">
+        <img src="https://via.placeholder.com/48/ffffff?text=ME" alt="logo" style="border-radius:6px;">
+        <h1>Modern Electronics</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a id="nav-cart" href="cart.html">Cart (0)</a>
+        <a id="nav-user" href="login.html">Login</a>
+      </nav>
+    </div>
+    <style>
+      /* header */
+.header {
+  background: linear-gradient(90deg,#0077b6,#00b4d8);
+  color: white;
+  padding: 18px 0;
+}
+.header .inner { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.brand { display:flex; gap:12px; align-items:center; }
+.brand h1 { margin:0; font-size:22px; letter-spacing:1px; }
+.nav { display:flex; gap:12px; align-items:center; }
+.nav a { color:white; text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600; }
+.nav a:hover { background: rgba(255,255,255,0.12); }
+
+    </style>
+  </header>
+<body>
+
+  <div class="invoice-box">
+    <header>
+      <h1>Modern Electronics</h1>
+      <p>123 Smart Street, Chennai, Tamil Nadu<br>
+      Phone: +91 98765 43210 | Email: support@modernelectronics.com</p>
+    </header>
+
+    <div class="company-info">
+      <h3>Invoice</h3>
+      <p><strong>Invoice No:</strong> <span id="invNo"></span></p>
+      <p><strong>Date:</strong> <span id="invDate"></span></p>
+    </div>
+
+    <div class="customer-info">
+      <h3>Customer Details</h3>
+      <p><strong>Name:</strong> <span id="invCust"></span></p>
+      <p><strong>Phone:</strong> <span id="invPhone"></span></p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="invBody"></tbody>
+    </table>
+
+    <div class="totals">
+      <p>Subtotal: ₹<span id="invSub">0</span></p>
+      <p>GST (18%): ₹<span id="invGst">0</span></p>
+      <h3>Grand Total: ₹<span id="invGrand">0</span></h3>
+    </div>
+
+    <div class="btns">
+      <button onclick="window.print()">🖨️ Print Invoice</button>
+      <button onclick="shareInvoice()">📤 Share</button>
+    </div>
+  </div>
+
+  <!-- Script section -->
+  <script>
+    const order = JSON.parse(localStorage.getItem('lastOrder') || 'null');
+    if(!order){
+      document.body.innerHTML = '<p style="padding:24px;">No recent order. Place an order first.</p>';
+    } else {
+      document.getElementById('invNo').textContent = order.id;
+      document.getElementById('invDate').textContent = order.date;
+      document.getElementById('invCust').textContent = order.customer.name;
+      document.getElementById('invPhone').textContent = order.customer.phone;
+
+      const tbody = document.getElementById('invBody');
+      let subtotal = 0;
+      order.items.forEach((it, idx) => {
+        const total = it.price * it.quantity;
+        subtotal += total;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${idx+1}</td>
+                        <td>${it.name}</td>
+                        <td>₹${it.price}</td>
+                        <td>${it.quantity}</td>
+                        <td>₹${total}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      const gst = parseFloat((subtotal * 0.18).toFixed(2));
+      const grand = parseFloat((subtotal + gst).toFixed(2));
+      document.getElementById('invSub').textContent = subtotal;
+      document.getElementById('invGst').textContent = gst;
+      document.getElementById('invGrand').textContent = grand;
+    }
+
+    // Share Invoice
+    function shareInvoice() {
+      const text = `Invoice from Modern Electronics\nInvoice No: ${order.id}\nCustomer: ${order.customer.name}\nTotal: ₹${document.getElementById('invGrand').textContent}`;
+      if (navigator.share) {
+        navigator.share({ title: 'Modern Electronics Invoice', text })
+          .catch(err => alert('Sharing failed: ' + err));
+      } else {
+        alert('Sharing not supported in this browser.');
+      }
+    }
+  </script>
+</body>
+</html>

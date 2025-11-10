@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modern Electronics - Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container inner">
+      <div class="brand">
+        <img src="https://via.placeholder.com/48/ffffff?text=ME" alt="logo" style="border-radius:6px;">
+        <h1>Modern Electronics</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a id="nav-cart" href="cart.html">Cart (0)</a>
+        <a id="nav-user" href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <div class="left">
+        <h2>Quality Home Appliances • Best Prices</h2>
+        <p>ACs, Refrigerators, Washing Machines, TVs and more. Browse our curated selection.</p>
+        <button class="explore" onclick="location.href='products.html'">Explore Products</button>
+      </div>
+      <div class="right">
+        <img src="https://via.placeholder.com/260x160?text=Home+Appliances" alt="hero">
+      </div>
+    </div>
+
+    <h3 style="margin-top:22px;">Featured Products</h3>
+    <div id="featured" class="grid"></div>
+
+    <div class="footer">
+      © Modern Electronics — 123 Digital Avenue, Coimbatore — 📞 +91 90909 80808
+    </div>
+  </div>
+
+  <script src="scripts/products.js"></script>
+  <script src="scripts/app.js"></script>
+  <script>
+    // populate featured with first 4 products
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const feat = document.getElementById('featured');
+      PRODUCTS.slice(0,4).forEach(p=>{
+        const div = document.createElement('div'); div.className='card';
+        div.innerHTML = `<img src="${p.image}"><h3>${p.name}</h3><p>${p.brand}</p><p class="price">₹${p.price}</p>
+          <div class="row"><button onclick="location.href='product.html?id=${p.id}'">View</button>
+          <button onclick="addToCart('${p.id}',1)" class="cart-btn">Add to Cart</button></div>`;
+        feat.appendChild(div);
+      });
+      renderHeaderInfo();
+    });
+  </script>
+</body>
+</html>

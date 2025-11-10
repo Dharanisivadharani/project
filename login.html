@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login - Modern Electronics</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>.card{max-width:420px;margin:40px auto;padding:20px;background:white;border-radius:10px;box-shadow:0 10px 20px rgba(0,0,0,0.06)}</style>
+</head>
+  <header class="header">
+    <div class="container inner">
+      <div class="brand">
+        <img src="https://via.placeholder.com/48/ffffff?text=ME" alt="logo" style="border-radius:6px;">
+        <h1>Modern Electronics</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a id="nav-cart" href="cart.html">Cart (0)</a>
+        <a id="nav-user" href="login.html">Login</a>
+      </nav>
+    </div>
+    <style>
+      /* header */
+.header {
+  background: linear-gradient(90deg,#0077b6,#00b4d8);
+  color: white;
+  padding: 18px 0;
+}
+.header .inner { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.brand { display:flex; gap:12px; align-items:center; }
+.brand h1 { margin:0; font-size:22px; letter-spacing:1px; }
+.nav { display:flex; gap:12px; align-items:center; }
+.nav a { color:white; text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600; }
+.nav a:hover { background: rgba(255,255,255,0.12); }
+
+    </style>
+  </header>
+<body>
+ 
+  <div class="container">
+    <div class="card">
+      <h2 class="center">Sign In</h2>
+      <div style="margin-top:10px;">
+        <label>Name</label><input id="login-name" type="text" placeholder="Customer name">
+      </div>
+      <div style="margin-top:10px;">
+        <label>Phone</label><input id="login-phone" type="tel" placeholder="Phone number">
+      </div>
+      <div style="margin-top:14px; text-align:center;">
+        <button onclick="doLogin()">Login</button>
+        <button onclick="doLogout()" style="background:crimson;margin-left:8px;">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{ renderHeaderInfo(); });
+  </script>
+</body>
+</html>

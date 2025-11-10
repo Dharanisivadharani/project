@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart - Modern Electronics</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .remove-btn { background: crimson; color:white; padding:8px 10px; border-radius:8px; border:none; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container inner">
+      <div class="brand"><img src="https://via.placeholder.com/48/ffffff?text=ME" alt=""><h1>Modern Electronics</h1></div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a id="nav-cart" href="cart.html">Cart (0)</a>
+        <a id="nav-user" href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Your Cart</h2>
+    <div id="cart-root"></div>
+  </div>
+
+  <script src="scripts/products.js"></script>
+  <script src="scripts/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{ renderCartPage(); renderHeaderInfo(); });
+  </script>
+</body>
+</html>

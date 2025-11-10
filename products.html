@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Modern Electronics | Products</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f8fb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #004d66;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #004d66;
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .card h3 {
+      margin: 10px 0;
+    }
+    .card button {
+      background: #007a99;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .card button:hover {
+      background: #005f73;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>⚡ Modern Electronics</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="#">Contact</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Choose a Product Category</h2>
+    <div class="category-grid">
+
+      <!-- Air Conditioner -->
+      <div class="card" onclick="viewBrands('ac')">
+        <img src="https://images.samsung.com/is/image/samsung/in-air-conditioner-ar18cy3zawk-in-532308582?$650_519_PNG$" alt="AC">
+        <h3>Air Conditioners</h3>
+        <button>View Brands</button>
+      </div>
+
+      <!-- Refrigerator -->
+      <div class="card" onclick="viewBrands('fridge')">
+        <img src="https://images.samsung.com/is/image/samsung/in-refrigerator-rt28a3453s8-hl-531083179?$684_547_PNG$" alt="Fridge">
+        <h3>Refrigerators</h3>
+        <button>View Brands</button>
+      </div>
+
+      <!-- Television -->
+      <div class="card" onclick="viewBrands('tv')">
+        <img src="https://m.media-amazon.com/images/I/71t6V-lxujL._SL1500_.jpg" alt="TV">
+        <h3>Televisions</h3>
+        <button>View Brands</button>
+      </div>
+
+      <!-- Washing Machine -->
+      <div class="card" onclick="viewBrands('wm')">
+        <img src="https://www.lg.com/in/images/washing-machines/md07522238/gallery/FHM1207ZDL-Washing-Machine-DZ-01.jpg" alt="Washing Machine">
+        <h3>Washing Machines</h3>
+        <button>View Brands</button>
+      </div>
+
+      <!-- Microwave Oven -->
+      <div class="card" onclick="viewBrands('micro')">
+        <img src="https://images.samsung.com/is/image/samsung/in-microwave-oven-28l-convection-mc28h5025vk-tl-frontblack-thumb?$684_547_PNG$" alt="Microwave">
+        <h3>Microwave Ovens</h3>
+        <button>View Brands</button>
+      </div>
+
+      <!-- Fan -->
+      <div class="card" onclick="viewBrands('fan')">
+        <img src="https://www.ushafans.com/assets/images/ceilingfans.jpg" alt="Fan">
+        <h3>Fans</h3>
+        <button>View Brands</button>
+      </div>
+
+      <!-- Mixer Grinder -->
+      <div class="card" onclick="viewBrands('mixer')">
+        <img src="https://www.preethi.in/assets/images/zodiac-mixer.jpg" alt="Mixer">
+        <h3>Mixer Grinders</h3>
+        <button>View Brands</button>
+      </div>
+
+      <!-- Iron Box -->
+      <div class="card" onclick="viewBrands('iron')">
+        <img src="https://www.philips.co.in/c-dam/b2c/category-pages/irons/gc1905-irons.jpg" alt="Iron">
+        <h3>Irons</h3>
+        <button>View Brands</button>
+      </div>
+
+
+      <!-- Vacuum Cleaner -->
+      <div class="card" onclick="viewBrands('vacuum')">
+        <img src="https://www.dyson.in/images/v8.jpg" alt="Vacuum">
+        <h3>Vacuum Cleaners</h3>
+        <button>View Brands</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ✅ Add this script at the bottom -->
+  <script>
+    function viewBrands(category) {
+      localStorage.setItem('selectedCategory', category);
+      window.location.href = 'brands.html';
+    }
+  </script>
+
+</body>
+</html>

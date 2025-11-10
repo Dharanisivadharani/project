@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product - Modern Electronics</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .buy-btn, .cart-btn {
+      background-color: #70B2B2;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-right: 10px;
+      font-size: 15px;
+    }
+    .buy-btn:hover, .cart-btn:hover {
+      background-color: #5a9797;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container inner">
+      <div class="brand">
+        <img src="https://via.placeholder.com/48/ffffff?text=ME" alt="logo" style="border-radius:6px;">
+        <h1>Modern Electronics</h1>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a id="nav-cart" href="cart.html">Cart (0)</a>
+        <a id="nav-user" href="login.html">Login</a>
+      </nav>
+    </div>
+    <style>
+      /* header */
+.header {
+  background: linear-gradient(90deg,#0077b6,#00b4d8);
+  color: white;
+  padding: 18px 0;
+}
+.header .inner { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.brand { display:flex; gap:12px; align-items:center; }
+.brand h1 { margin:0; font-size:22px; letter-spacing:1px; }
+.nav { display:flex; gap:12px; align-items:center; }
+.nav a { color:white; text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600; }
+.nav a:hover { background: rgba(255,255,255,0.12); }
+
+    </style>
+  </header>
+
+  <div class="container" id="product-root"></div>
+
+  <script src="scripts/products.js"></script>
+  <script src="scripts/app.js"></script>
+
+  <script>
+    // Render product details dynamically
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const p = PRODUCTS.find(x => x.id === id);
+      const root = document.getElementById('product-root');
+      if(!p){
+        root.innerHTML = '<p>Product not found.</p>';
+        return;
+      }
+
+      root.innerHTML = `
+        <div class="product-detail" style="display:flex;flex-wrap:wrap;align-items:center;gap:30px;">
+          <img src="${p.image}" alt="${p.name}" style="max-width:400px;border-radius:10px;">
+          <div class="product-info">
+            <h2>${p.name}</h2>
+            <p><strong>Brand:</strong> ${p.brand}</p>
+            <p>${p.desc}</p>
+            <p class="price" style="font-size:20px;font-weight:bold;color:#004d66;">₹${p.price}</p>
+            <div style="margin-top:15px;">
+              <label>Quantity:</label>
+              <input id="qtyInput" type="number" min="1" value="1" style="width:70px;text-align:center;padding:5px;">
+            </div>
+            <div style="margin-top:20px;">
+              <button class="cart-btn" onclick="addToCart('${p.id}', parseInt(document.getElementById('qtyInput').value))">Add to Cart</button>
+              <button class="buy-btn" onclick="buyNow('${p.id}', parseInt(document.getElementById('qtyInput').value))">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      renderHeaderInfo();
+    });
+
+    // Buy Now function
+    function buyNow(productId, qty = 1) {
+      addToCart(productId, qty); // Add to cart first
+      localStorage.setItem('buyNow', 'true'); // Mark as buy now
+      window.location.href = 'invoice.html'; // Go directly to invoice page
+    }
+  </script>
+</body>
+</html>
